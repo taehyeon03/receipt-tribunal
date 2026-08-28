@@ -11,6 +11,9 @@
 | 4 | PUT | /api/expenses/{id} | 1번과 동일 바디 | 수정된 Expense | 400/404 |
 | 5 | DELETE | /api/expenses/{id} | — | {"success": true} | 404 없음 |
 | 6 | GET | /api/analysis?month=YYYY-MM | month 쿼리 | 통계+consumerType+judgment+reactionMessage 전체 (05 §12) | 400 월 형식 |
+| 7 | POST | /api/input-file?filename=파일명 | PDF/XLSX/XLS 원본 바이트 (최대 10MB) | UTF-8 BOM CSV 다운로드 | 400 변환 실패 |
+
+파일 변환 CSV 컬럼: `거래일자`, `구분`, `거래금액`, `거래후잔액`, `거래내용`. 원본 파일은 서버에 저장하지 않는다.
 
 ## 필드명 계약 (RULE 002~005 — 임의 변경 금지)
 - camelCase: `storeName` `amount` `transactionType` `createdAt` `consumerType` `reactionMessage`

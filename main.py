@@ -10,6 +10,7 @@ from pathlib import Path
 from db import init_db
 from routes.expenses import router as expenses_router
 from routes.analysis import router as analysis_router
+from routes.input_file import router as input_file_router
 
 app = FastAPI(title="영수증 소비 재판소")
 
@@ -29,6 +30,7 @@ def health():
 # ─── API 라우터 등록 (static 마운트보다 반드시 먼저) ───
 app.include_router(expenses_router)   # feat/crud 담당
 app.include_router(analysis_router)   # feat/analysis 담당
+app.include_router(input_file_router) # 거래내역서 PDF/Excel → CSV
 
 # ─── 정적 파일 서빙 — 반드시 파일 맨 마지막 ───
 _static = Path(__file__).parent / "static"

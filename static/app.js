@@ -43,6 +43,56 @@ async function api(path, options = {}) {
   return body.data;
 }
 
+// ─────────────── 거래내역서 PDF/Excel → CSV ───────────────
+$('#convert-file').addEventListener('click', async () => {
+  const input = $('#transaction-file');
+  const file = input.files[0];
+  const button = $('#convert-file');
+  const status = $('#file-status');
+  if (!file) {
+    toast('거래내역서 파일을 먼저 선택해 주세요.', true);
+    return;
+  }
+  if (!/\.(pdf|xlsx|xls)$/i.test(file.name)) {
+    toast('PDF, XLSX, XLS 파일만 지원합니다.', true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = '변환 중...';
+  status.textContent = '거래 내역을 읽고 있습니다.';
+  try {
+    const res = await fetch(`/api/input-file?filename=${encodeURIComponent(file.name)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+      body: file,
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      throw new Error(body?.error?.message || '파일을 변환하지 못했습니다.');
+    }
+    const blob = await res.blob();
+    const disposition = res.headers.get('Content-Disposition') || '';
+    const encodedName = disposition.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+    const outputName = encodedName ? decodeURIComponent(encodedName) : file.name.replace(/\.[^.]+$/, '') + '_변환.csv';
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = outputName;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    const count = res.headers.get('X-Transaction-Count');
+    status.textContent = `${count || ''}건 변환 완료 · ${outputName}`;
+    toast('CSV 저장이 완료되었습니다.');
+  } catch (err) {
+    status.textContent = '';
+    toast(err.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'CSV로 저장하기';
+  }
+});
+
 let toastTimer;
 function toast(msg, isError = false) {
   const el = $('#toast');

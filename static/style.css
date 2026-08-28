@@ -71,6 +71,9 @@ button.primary {
 }
 button.primary:hover { filter: brightness(1.06); }
 button.primary:disabled { opacity: .5; cursor: not-allowed; }
+.file-help { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.file-convert { margin-top: 12px; }
+.file-status { color: var(--green); font-size: 13px; margin-top: 10px; min-height: 20px; }
 button.ghost { background: none; border: 1px solid var(--line); color: var(--muted);
                padding: 7px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; font-family: inherit; }
 button.ghost:hover { color: var(--text); border-color: var(--gold); }

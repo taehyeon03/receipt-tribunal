@@ -58,6 +58,13 @@
           한 달치를 제출한 뒤 <b style="color:var(--text)">[판결]</b> 탭에서 선고를 받으세요.
         </p>
       </div>
+      <div class="card">
+        <h2>거래내역서 CSV 변환</h2>
+        <p class="file-help">은행 거래내역서 PDF 또는 Excel을 올리면 표준 CSV로 저장합니다. 원본 파일은 서버에 보관하지 않습니다.</p>
+        <input id="transaction-file" type="file" accept=".pdf,.xlsx,.xls,application/pdf">
+        <button type="button" class="primary file-convert" id="convert-file">CSV로 저장하기</button>
+        <p id="file-status" class="file-status" aria-live="polite"></p>
+      </div>
     </section>
 
     <!-- ─── 화면 2: 소비 내역 (F004~F007) ─── -->
